@@ -1,0 +1,12 @@
+{
+  "name": "kiln-eddy",
+  "description": "BTT Eddy / Eddy Duo (USB) as the printer's probe: Z homing, a tap at every print start, rapid_scan meshes, the setup wizard's probe step",
+  "version": "0.1.0",
+  "author": "Kiln OS",
+  "url": "https://github.com/djvalic/kiln-eddy",
+  "requires_os": "1.23",
+  "provides": ["probe"],
+  "saved_sections": ["probe_eddy_current btt_eddy", "temperature_probe btt_eddy"],
+  "devices": ["elegoo,neptune4max"],
+  "hardware": {"requires": ["probe.eddy"]}
+}
