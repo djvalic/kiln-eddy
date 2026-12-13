@@ -102,6 +102,10 @@ KILN_OS=<kiln-os checkout> tests/test_kiln_eddy.py <klipper>/klippy
 KILN_OS=<kiln-os checkout> tests/test_plugin_load.py <klipper>/klippy
 ```
 
+Kiln OS's `tools/check_plugin.py` and `tools/test_plugin_repos.sh` run them
+with `KILN_TOOLS` and `KLIPPY_DIR` set instead; without a Kiln OS checkout
+or a klippy folder they fail rather than skip.
+
 The first runs the probe step on the wizard tests' stub printer; the
 second loads `plugin.cfg` in Klipper with Kiln OS's Neptune 4 Max config,
 and checks that with the calibration in the SAVE_CONFIG block, the plugin

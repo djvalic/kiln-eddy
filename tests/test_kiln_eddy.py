@@ -4,6 +4,8 @@ tests' NeptuneRig, tools/test_kiln_setup.py of a Kiln OS checkout at
 plugin API 1.23 or later).
 
 usage: KILN_OS=<kiln-os checkout> test_kiln_eddy.py <path to klipper/klippy>
+       (or KILN_TOOLS=<kiln-os>/tools KLIPPY_DIR=<klippy>, as Kiln OS's
+       test_plugin_repos.sh runs it)
 
 The first calibration with the nozzle placed by hand and the paper test,
 Save and restart, resumed into the tap, everything calibrated, the Z gate
@@ -11,8 +13,17 @@ in the self-check, a new drive current saved before the height.
 """
 import sys, os, importlib.util
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.argv = [sys.argv[0], sys.argv[1]]
-sys.path.insert(0, os.path.join(os.environ["KILN_OS"], "tools"))
+# Kiln OS checkout: KILN_OS, or the parent of KILN_TOOLS (set by Kiln OS's
+# check_plugin.py and test_plugin_repos.sh); klippy: the argument or
+# KLIPPY_DIR (check_plugin.py's name). Without them it fails, never skips.
+KILN = os.environ.get("KILN_OS") or (os.environ.get("KILN_TOOLS") and os.path.dirname(
+    os.path.abspath(os.environ["KILN_TOOLS"])))
+KLIPPY = sys.argv[1] if len(sys.argv) > 1 else os.environ.get("KLIPPY_DIR")
+if not KILN or not KLIPPY or not os.path.isfile(os.path.join(KLIPPY, "klippy.py")):
+    sys.exit("FAIL: needs a Kiln OS checkout (KILN_OS or KILN_TOOLS) and a klippy "
+             "folder (argument or KLIPPY_DIR); got %r, %r" % (KILN, KLIPPY))
+sys.argv = [sys.argv[0], KLIPPY]
+sys.path.insert(0, os.path.join(KILN, "tools"))
 import test_kiln_setup as k
 t = k.t
 spec = importlib.util.spec_from_file_location("kiln_eddy", os.path.join(HERE, "..", "extras", "kiln_eddy.py"))
